@@ -1,0 +1,23 @@
+{
+  "actual_mysql_query": "+-----------+\n| VERSION() |\n+-----------+\n| 8.0.46    |\n+-----------+\n+------------+---------------+------------+--------------------------+-------+\n| student_id | student_name  | department | email                    | marks |\n+------------+---------------+------------+--------------------------+-------+\n|         81 | MySQL Student | CSE        | mysqlstudent@example.com |    88 |\n+------------+---------------+------------+--------------------------+-------+\n",
+  "created_via_api": {
+    "studentId": 81,
+    "studentName": "MySQL Student",
+    "department": "CSE",
+    "email": "mysqlstudent@example.com",
+    "marks": 88,
+    "address": null,
+    "departmentInfo": null,
+    "courses": []
+  },
+  "frontends": [
+    {
+      "url": "http://127.0.0.1:5173/api",
+      "verified_visible_student": "MySQL Student"
+    },
+    {
+      "url": "http://127.0.0.1:4200/students",
+      "verified_visible_student": "MySQL Student"
+    }
+  ]
+}
