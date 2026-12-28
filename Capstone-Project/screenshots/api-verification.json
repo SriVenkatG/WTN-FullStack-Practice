@@ -1,5 +1,5 @@
 {
-  "passed": 36,
+  "passed": 37,
   "checks": [
     {
       "check": "Route search returns future buses",
@@ -58,7 +58,7 @@
       "check": "Reservation held and server calculates fare",
       "result": "PASS",
       "details": {
-        "booking": "WL-A8A5BC68551A",
+        "booking": "WL-0378AE57CFE5",
         "total": 1300.0,
         "seats": [
           1,
@@ -95,8 +95,8 @@
       "check": "Successful reservation and test payment",
       "result": "PASS",
       "details": {
-        "reference": "WL-A8A5BC68551A",
-        "transaction": "TEST-PAY-90816FD5-A04"
+        "reference": "WL-0378AE57CFE5",
+        "transaction": "TEST-PAY-7E26CB56-D46"
       }
     },
     {
@@ -130,7 +130,7 @@
       "check": "Cancellation produces test refund",
       "result": "PASS",
       "details": {
-        "refund": "TEST-REF-C8B6F0B7-4B5"
+        "refund": "TEST-REF-06181824-56A"
       }
     },
     {
@@ -199,6 +199,11 @@
       "details": {
         "successful_claims": 1
       }
+    },
+    {
+      "check": "Confirmed reservation remains in seat inventory",
+      "result": "PASS",
+      "details": null
     }
   ]
 }

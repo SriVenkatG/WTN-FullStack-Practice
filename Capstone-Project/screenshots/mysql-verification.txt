@@ -18,32 +18,35 @@
 | status    | reservations |
 +-----------+--------------+
 | CANCELLED |            3 |
+| CONFIRMED |            1 |
 +-----------+--------------+
 +----------+----------+
 | status   | payments |
 +----------+----------+
 | REFUNDED |        2 |
+| SUCCESS  |        1 |
 +----------+----------+
 +-------------------+---------------+
 | type              | notifications |
 +-------------------+---------------+
+| BOOKING_CONFIRMED |             3 |
 | BOOKING_CANCELLED |             3 |
-| BOOKING_CONFIRMED |             2 |
 +-------------------+---------------+
 +-----------------+-----------+-----------------------+-----------------------+
 | reference       | status    | transaction_reference | refund_reference      |
 +-----------------+-----------+-----------------------+-----------------------+
-| WL-A8A5BC68551A | CANCELLED | TEST-PAY-90816FD5-A04 | TEST-REF-C8B6F0B7-4B5 |
-| WL-331D20292F8C | CANCELLED | NULL                  | NULL                  |
-| WL-5A6B0C6FAD94 | CANCELLED | TEST-PAY-C5E06691-1FD | TEST-REF-488341E0-9F6 |
+| WL-0378AE57CFE5 | CANCELLED | TEST-PAY-7E26CB56-D46 | TEST-REF-06181824-56A |
+| WL-A1035253A49D | CANCELLED | NULL                  | NULL                  |
+| WL-33BA51AEAC00 | CONFIRMED | TEST-PAY-2E311EE1-58E | NULL                  |
+| WL-5DE737EECCB2 | CANCELLED | TEST-PAY-204A7A67-A53 | TEST-REF-434351E0-97A |
 +-----------------+-----------+-----------------------+-----------------------+
 +-----------------------+
 | remaining_seat_claims |
 +-----------------------+
-|                     0 |
+|                     2 |
 +-----------------------+
 +------------------+
 | delivered_events |
 +------------------+
-|                5 |
+|                6 |
 +------------------+
