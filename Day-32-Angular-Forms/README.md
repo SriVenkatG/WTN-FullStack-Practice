@@ -4,6 +4,16 @@ Run [Angular project](../Day-25-Angular-CLI/student-angular-app) with npm instal
 
 /add-student — forms.component.ts: template-driven and reactive registration forms, required/minLength/email/pattern/min/max and validation messages. Submit valid values to backend.
 
-Capture the actual page in screenshots/ after executing.
+The `src` folder contains the source files relevant to this exercise. To reproduce the results, run the linked shared application, which contains the complete dependencies and configuration.
 
-The src folder shows this practical’s relevant source files. Run the linked integrated project to use its dependencies and shared files.
+## Execution results
+
+Template-driven and reactive forms submitted to real Spring Boot API; invalid fields displayed validation errors.
+
+The following screenshots are included in the submission:
+
+- [Reactive form saved](screenshots/reactive-form-saved.jpg)
+- [Template form saved](screenshots/template-form-saved.jpg)
+- [Validation errors](screenshots/validation-errors.jpg)
+
+See the [execution evidence index](screenshots/README.md) for all saved outputs. The [lab verification report](../VALIDATION.md) records the testing details.

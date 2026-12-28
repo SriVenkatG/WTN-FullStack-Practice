@@ -1,6 +1,6 @@
 # WTN Full Stack Practice
 
-Wipro TalentNext Phase 2 hands-on lab work. The same Student Management System grows from REST to JPA, microservices and two frontends. Each day folder includes a guide, relevant source and a place for genuine execution evidence.
+Wipro TalentNext Phase 2 hands-on lab work. The same Student Management System grows from REST to JPA, microservices and two frontends. Each day folder includes a guide, relevant source and captured execution evidence. Each daily README links directly to its existing screenshots.
 
 ## Prerequisites
 Java 17 or 21, Maven 3.9+, Node.js 20 or 22 LTS, npm, MySQL 8, Postman and Docker (for Kafka). The H2 demo profile is only for temporary testing without MySQL; MySQL is the main lab database.
