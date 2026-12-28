@@ -107,6 +107,10 @@ check("Concurrent seat claims have exactly one winner",len(winners)==1,{"success
 winner=winners[0]
 owner_token=token if attempts[0].get("reference")==winner["reference"] else other_token
 call("/bookings/"+winner["reference"]+"/cancel","POST",token=owner_token)
+# Retain a confirmed real reservation to demonstrate occupied seats and nonzero admin figures.
+retained=call("/bookings/holds","POST",{"scheduleId":schedule["id"],"seats":[11,12],"passengerName":"Anu Sharma"},token)
+retained=call("/bookings/"+retained["reference"]+"/pay","POST",{"method":"CARD","approve":True},token)
+check("Confirmed reservation remains in seat inventory",retained["status"]=="CONFIRMED" and {11,12}.issubset(call("/bookings/seats?scheduleId="+str(schedule["id"]))["occupied"]))
 (ROOT/"screenshots"/"api-verification.json").write_text(json.dumps({"passed":len(results),"checks":results},indent=2)+"\n")
 (ROOT/"screenshots"/"travel-date.txt").write_text(date+"\n")
 print(f"All {len(results)} API verification checks passed.",flush=True)

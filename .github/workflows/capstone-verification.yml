@@ -8,6 +8,9 @@ on:
       - 'Capstone-Project/frontend/**'
       - 'Capstone-Project/scripts/**'
       - 'Capstone-Project/database/**'
+concurrency:
+  group: wayline-capstone-verification
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -114,9 +117,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          if ! git -C .. diff --quiet "$GITHUB_SHA" origin/main -- Capstone-Project/backend Capstone-Project/frontend Capstone-Project/scripts Capstone-Project/database .github/workflows/capstone-verification.yml; then
+            echo "A newer source revision exists. Evidence remains in this run's artifact."
+            exit 0
+          fi
+          git reset --mixed origin/main
           git add screenshots/
           if ! git diff --cached --quiet; then
             git commit -m "Record verified Wayline capstone execution evidence"
-            git pull --rebase origin main
             git push origin HEAD:main
           fi
