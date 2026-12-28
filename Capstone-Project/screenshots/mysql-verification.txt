@@ -27,15 +27,15 @@
 +-------------------+---------------+
 | type              | notifications |
 +-------------------+---------------+
-| BOOKING_CONFIRMED |             2 |
 | BOOKING_CANCELLED |             3 |
+| BOOKING_CONFIRMED |             2 |
 +-------------------+---------------+
 +-----------------+-----------+-----------------------+-----------------------+
 | reference       | status    | transaction_reference | refund_reference      |
 +-----------------+-----------+-----------------------+-----------------------+
-| WL-2652ACE1F943 | CANCELLED | TEST-PAY-4FBCD0AA-EE0 | TEST-REF-A08EA4FE-EA9 |
-| WL-FA8C34E3F1B3 | CANCELLED | NULL                  | NULL                  |
-| WL-3532B01C5E41 | CANCELLED | TEST-PAY-22809C20-609 | TEST-REF-187ED5CD-F6B |
+| WL-A8A5BC68551A | CANCELLED | TEST-PAY-90816FD5-A04 | TEST-REF-C8B6F0B7-4B5 |
+| WL-331D20292F8C | CANCELLED | NULL                  | NULL                  |
+| WL-5A6B0C6FAD94 | CANCELLED | TEST-PAY-C5E06691-1FD | TEST-REF-488341E0-9F6 |
 +-----------------+-----------+-----------------------+-----------------------+
 +-----------------------+
 | remaining_seat_claims |
