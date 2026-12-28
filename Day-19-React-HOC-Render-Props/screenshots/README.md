@@ -1,2 +1,7 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+HOC-wrapped lists rendered; render prop counter incremented.
+
+## Local screenshots
+
+- [hoc-render-props.jpg](hoc-render-props.jpg)

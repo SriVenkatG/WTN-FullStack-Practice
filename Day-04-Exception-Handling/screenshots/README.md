@@ -1,2 +1,11 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+Duplicate, missing and invalid payload exceptions returned 409, 404 and 400.
+
+## Local screenshots
+
+- [validation-and-exceptions.jpg](validation-and-exceptions.jpg)
+
+## Actual output transcripts
+
+- [validation-and-exceptions.json](validation-and-exceptions.json)

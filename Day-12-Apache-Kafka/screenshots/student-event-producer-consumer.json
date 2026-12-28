@@ -1,0 +1,38 @@
+[
+  "che.kafka.controller.ReplicationControlManager - [QuorumController id=1] Replayed TopicRecord for topic student-events with topic ID 9GTHLDokSHifyDKR5yO-Cg.\n[quorum-controller-1-event-handler] INFO org.apache.kafka.controller.ReplicationControlManager - [QuorumController id=1] Replayed PartitionRecord for new partition student-events-0 with topic ID 9GTHLDokSHifyDKR5yO-Cg and PartitionRegistration(replicas=[1], directories=[ecuCYy35SBwcp2aDBtXBKA], isr=[1], removingReplicas=[], addingReplicas=[], elr=[], lastKnownElr=[], leader=1, leaderRecoveryState=RECOVERED, leaderEpoch=0, partitionEpoch=0).\n[kafka-1-metadata-loader-event-handler] INFO kafka.server.ReplicaFetcherManager - [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(student-events-0)\n[kafka-1-metadata-loader-event-handler] INFO state.change.logger - [Broker id=1] Creating new partition student-events-0 with topic id 9GTHLDokSHifyDKR5yO-Cg.\n[kafka-1-metadata-loader-event-handler] INFO kafka.log.UnifiedLog$ - [LogLoader partition=student-events-0, dir=/tmp/wtn-kafka-data] Loading producer state till offset 0 with message format version 2\n[kafka-1-metadata-loader-event-handler] INFO kafka.log.LogManager - Created log for partition student-events-0 in /tmp/wtn-kafka-data/student-events-0 with properties {}\n[kafka-1-metadata-loader-event-handler] INFO kafka.cluster.Partition - [Partition student-events-0 broker=1] No checkpointed highwatermark is found for partition student-events-0\n[kafka-1-metadata-loader-event-handler] INFO kafka.cluster.Partition - [Partition student-events-0 broker=1] Log loaded for partition student-events-0 with initial high watermark 0\n[kafka-1-metadata-loader-event-handler] INFO state.change.logger - [Broker id=1] Leader student-events-0 with topic id Some(9GTHLDokSHifyDKR5yO-Cg) starts at leader epoch 0 from offset 0 with partition epoch 0, high watermark 0, ISR [1], adding replicas [] and removing replicas [] . Previous leader None and previous leader epoch was -1.",
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:8081/students",
+    "request": {
+      "studentId": 77,
+      "studentName": "Divya",
+      "department": "CSE",
+      "email": "divya@example.com",
+      "marks": 85
+    },
+    "status": 201,
+    "response": {
+      "studentId": 77,
+      "studentName": "Divya",
+      "department": "CSE",
+      "email": "divya@example.com",
+      "marks": 85
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8083/marks/notifications",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 1,
+        "message": "Registered: Anu"
+      },
+      {
+        "studentId": 77,
+        "message": "Registered: Divya"
+      }
+    ]
+  }
+]

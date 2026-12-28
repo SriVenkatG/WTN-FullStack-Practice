@@ -1,2 +1,9 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+HttpClient received live students and the dynamic student page received backend data.
+
+## Local screenshots
+
+- [httpclient-request-state.jpg](httpclient-request-state.jpg)
+- [live-dynamic-student.jpg](live-dynamic-student.jpg)
+- [live-httpclient-students.jpg](live-httpclient-students.jpg)

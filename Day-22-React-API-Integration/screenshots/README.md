@@ -1,2 +1,11 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+React actual REST backend list/create/update/delete exercised; search and error/loading states implemented.
+
+## Local screenshots
+
+- [api-request-state.jpg](api-request-state.jpg)
+- [live-api-student-list.jpg](live-api-student-list.jpg)
+- [live-delete.jpg](live-delete.jpg)
+- [live-registration.jpg](live-registration.jpg)
+- [live-update.jpg](live-update.jpg)

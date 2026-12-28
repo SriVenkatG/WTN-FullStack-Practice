@@ -1,2 +1,10 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+Angular Material table loaded real API records; Material dialog opened; actual edit and delete verified.
+
+## Local screenshots
+
+- [material-delete.jpg](material-delete.jpg)
+- [material-dialog.jpg](material-dialog.jpg)
+- [material-edit.jpg](material-edit.jpg)
+- [material-live-table.jpg](material-live-table.jpg)

@@ -1,2 +1,12 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+All three services registered with Eureka; OpenFeign and LoadBalancer returned the Course Service result.
+
+## Local screenshots
+
+- [eureka-dashboard.jpg](eureka-dashboard.jpg)
+- [feign-discovery-communication.jpg](feign-discovery-communication.jpg)
+
+## Actual output transcripts
+
+- [feign-discovery-communication.json](feign-discovery-communication.json)

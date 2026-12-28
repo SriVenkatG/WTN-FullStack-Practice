@@ -1,0 +1,47 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/students",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 77,
+        "studentName": "Divya",
+        "department": "CSE",
+        "email": "divya@example.com",
+        "marks": 85
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8081/students/courses",
+    "request": null,
+    "status": 200,
+    "response": {
+      "courses": [],
+      "available": true
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8083/marks/notifications",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 1,
+        "message": "Registered: Anu"
+      },
+      {
+        "studentId": 77,
+        "message": "Registered: Divya"
+      }
+    ]
+  },
+  "[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.63 s -- in com.wtn.students.StudentControllerTest",
+  "[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.184 s -- in com.wtn.students.StudentServiceTest",
+  "[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0",
+  "[INFO] BUILD SUCCESS"
+]

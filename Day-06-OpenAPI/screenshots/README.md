@@ -1,2 +1,12 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+Swagger UI and OpenAPI document opened from running backend.
+
+## Local screenshots
+
+- [openapi-document.jpg](openapi-document.jpg)
+- [swagger-ui.jpg](swagger-ui.jpg)
+
+## Actual output transcripts
+
+- [openapi-document.json](openapi-document.json)

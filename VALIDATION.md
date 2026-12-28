@@ -1,5 +1,52 @@
-# Validation status
+# Lab verification report
 
-Execution evidence is being collected. The React and Angular production builds and TypeScript console program have run successfully. The Node HTTP server test has been executed successfully. Check individual screenshots folders for genuine output; screenshots not yet present are pending.
+## Summary
+- **32/32 described lab topics:** source and execution screenshot folder present. The document’s example skips Day 23; there was no separately identified topic to implement for that day.
+- **55 local execution screenshots** plus actual MySQL screenshots produced by the GitHub Actions verification. Screenshots of error/validation states are intentionally labelled.
+- **7 Spring Boot projects packaged successfully** (Day 01, Day 02, Student, Course, Marks, Eureka and Gateway); 8 JPA/service/MockMvc tests and 3 independent service unit tests passed.
+- **React and Angular production builds, TypeScript execution, Node HTTP test** passed.
+- **MySQL verification:** [GitHub Actions run 1](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52243889676) completed successfully; it wrote evidence to Day 02 and Day 13. [Run 2](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52244346994) adds verification of the independent services against separate MySQL databases. Check the run for its live conclusion.
+- Kafka was tested using a local standalone broker; the supplied Compose configuration is for setup on a computer with Docker.
+- Local Java builds used Java 21 with source/target 17 because this workspace lacked the full JDK release-symbol archive; GitHub Actions uses a full JDK 17.
+- API screenshots include captured HTTP response transcripts and Swagger; Newman runs the supplied Postman collection in CLI form. No fabricated Postman GUI screenshots.
+- Capstone Project is intentionally reserved pending the assigned title.
 
-The H2 demo is not a substitute for the required MySQL verification. Do not represent unrun Postman, Kafka, MySQL or service-discovery tests as passed.
+## Day-wise evidence
+
+| Day | Verified activity | Execution evidence |
+|---|---|---|
+| 01 | REST CRUD executed; six HTTP requests verified; Newman Postman collection executed. | [screenshots](Day-01-Spring-REST/screenshots/) |
+| 02 | Repository methods executed with H2 locally; real MySQL JPA and SQL verification completed on GitHub Actions. | [screenshots](Day-02-Spring-Data-JPA/screenshots/) |
+| 03 | Pagination, sorting, department filter, JPQL and all three JPA relationships executed in H2 demo. | [screenshots](Day-03-JPA-Advanced/screenshots/) |
+| 04 | Duplicate, missing and invalid payload exceptions returned 409, 404 and 400. | [screenshots](Day-04-Exception-Handling/screenshots/) |
+| 05 | 6 Mockito/JUnit service tests and 2 MockMvc integration tests passed. | [screenshots](Day-05-Spring-Testing/screenshots/) |
+| 06 | Swagger UI and OpenAPI document opened from running backend. | [screenshots](Day-06-OpenAPI/screenshots/) |
+| 07 | Student, Course, Department and Marks modules returned actual monolith responses. | [screenshots](Day-07-Monolithic-Architecture/screenshots/) |
+| 08 | All three independent Spring Boot services ran and passed CRUD with H2; three separate MySQL schemas are configured. | [screenshots](Day-08-Microservices/screenshots/) |
+| 09 | All three services registered with Eureka; OpenFeign and LoadBalancer returned the Course Service result. | [screenshots](Day-09-Netflix-Eureka/screenshots/) |
+| 10 | Direct and Gateway-based requests for student, course and marks routes returned HTTP 200. | [screenshots](Day-10-Spring-Cloud-Gateway/screenshots/) |
+| 11 | Course Service stopped; fallback observed; actuator showed OPEN, HALF_OPEN and CLOSED during failure and recovery. | [screenshots](Day-11-Resilience4J/screenshots/) |
+| 12 | A real Kafka 3.7.1 broker ran locally; student-events registration reached the Marks Service and was stored as a notification. | [screenshots](Day-12-Apache-Kafka/screenshots/) |
+| 13 | Reviewed GenAI test scenarios, exception diagnosis, SQL verification, service review and full mini-project responses included. | [screenshots](Day-13-GenAI-Backend-Evaluation/screenshots/) |
+| 14 | React Vite app built successfully and Welcome page was rendered. | [screenshots](Day-14-React-Setup/screenshots/) |
+| 15 | Five student records rendered with reusable cards and components. | [screenshots](Day-15-React-Components/screenshots/) |
+| 16 | Counter incremented, marks calculated (total 255, average 85, pass) and CSE search exercised. | [screenshots](Day-16-React-Props-State/screenshots/) |
+| 17 | Events, refs, focus and submitted value exercised in running React app; mount/unmount hooks implemented. | [screenshots](Day-17-React-Events-Lifecycle/screenshots/) |
+| 18 | Controlled registration submitted and uncontrolled input read. | [screenshots](Day-18-React-Forms/screenshots/) |
+| 19 | HOC-wrapped lists rendered; render prop counter incremented. | [screenshots](Day-19-React-HOC-Render-Props/screenshots/) |
+| 20 | Protected route redirected; Context login state changed. | [screenshots](Day-20-React-Context-Router/screenshots/) |
+| 21 | Nested student profile navigation exercised; Node HTTP JSON endpoint plus one automated test passed. | [screenshots](Day-21-React-Routing-NodeJS/screenshots/) |
+| 22 | React actual REST backend list/create/update/delete exercised; search and error/loading states implemented. | [screenshots](Day-22-React-API-Integration/screenshots/) |
+| 24 | TypeScript compiled and executed; class/inheritance/interface/typed data demonstration printed results. | [screenshots](Day-24-TypeScript/screenshots/) |
+| 25 | Angular CLI build succeeded; home/header/footer rendered. | [screenshots](Day-25-Angular-CLI/screenshots/) |
+| 26 | Profile two-way binding and local update exercised. | [screenshots](Day-26-Angular-Data-Binding/screenshots/) |
+| 27 | Department filter demonstrated structural directives, attribute directives and pipes. | [screenshots](Day-27-Angular-Directives-Pipes/screenshots/) |
+| 28 | Parent/child selected student changed through EventEmitter. | [screenshots](Day-28-Angular-Component-Communication/screenshots/) |
+| 29 | Child lifecycle toggle executed; captured console logs show hook execution. | [screenshots](Day-29-Angular-Lifecycle/screenshots/) |
+| 30 | Service injection and local add demonstrated; read, update, delete methods implemented. | [screenshots](Day-30-Angular-Services-DI/screenshots/) |
+| 31 | HttpClient received live students and the dynamic student page received backend data. | [screenshots](Day-31-Angular-Routing-REST/screenshots/) |
+| 32 | Template-driven and reactive forms submitted to real Spring Boot API; invalid fields displayed validation errors. | [screenshots](Day-32-Angular-Forms/screenshots/) |
+| 33 | Angular Material table loaded real API records; Material dialog opened; actual edit and delete verified. | [screenshots](Day-33-Angular-Material/screenshots/) |
+
+## Reproduction
+Run the commands in each day’s README. The shared runnable React, Angular, and JPA projects avoid maintaining redundant dependencies; the related day folders provide source extracts linked to those projects.

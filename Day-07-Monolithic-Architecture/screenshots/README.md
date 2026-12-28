@@ -1,2 +1,11 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+Student, Course, Department and Marks modules returned actual monolith responses.
+
+## Local screenshots
+
+- [four-monolith-modules.jpg](four-monolith-modules.jpg)
+
+## Actual output transcripts
+
+- [four-monolith-modules.json](four-monolith-modules.json)

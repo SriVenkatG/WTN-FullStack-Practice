@@ -1,2 +1,11 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+Child lifecycle toggle executed; captured console logs show hook execution.
+
+## Local screenshots
+
+- [lifecycle-child.jpg](lifecycle-child.jpg)
+
+## Actual output transcripts
+
+- [console-output.txt](console-output.txt)

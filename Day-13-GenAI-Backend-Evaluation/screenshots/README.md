@@ -1,2 +1,15 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+Reviewed GenAI test scenarios, exception diagnosis, SQL verification, service review and full mini-project responses included.
+
+## Local screenshots
+
+- [backend-evaluation.jpg](backend-evaluation.jpg)
+
+## MySQL runner evidence
+- [Verified SQL screenshot](mysql-verified-queries.jpg)
+- [Verified SQL output](mysql-verified-queries.json)
+
+## Actual output transcripts
+
+- [backend-evaluation.json](backend-evaluation.json)

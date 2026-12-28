@@ -1,0 +1,21 @@
+[
+  {
+    "method": "DELETE",
+    "url": "http://127.0.0.1:8082/courses/1",
+    "request": null,
+    "status": 204,
+    "response": ""
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8082/courses/1",
+    "request": null,
+    "status": 404,
+    "response": {
+      "timestamp": "2026-12-28T06:59:09.565+00:00",
+      "status": 404,
+      "error": "Not Found",
+      "path": "/courses/1"
+    }
+  }
+]

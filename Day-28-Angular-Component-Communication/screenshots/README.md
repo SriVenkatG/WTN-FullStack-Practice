@@ -1,2 +1,7 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+Parent/child selected student changed through EventEmitter.
+
+## Local screenshots
+
+- [selected-child.jpg](selected-child.jpg)

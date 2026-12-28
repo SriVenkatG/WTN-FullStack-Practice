@@ -1,0 +1,52 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8081/students",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 77,
+        "studentName": "Divya",
+        "department": "CSE",
+        "email": "divya@example.com",
+        "marks": 85
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/students",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 77,
+        "studentName": "Divya",
+        "department": "CSE",
+        "email": "divya@example.com",
+        "marks": 85
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/courses",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 2,
+        "name": "Python",
+        "department": "CSE"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/marks",
+    "request": null,
+    "status": 200,
+    "response": []
+  }
+]

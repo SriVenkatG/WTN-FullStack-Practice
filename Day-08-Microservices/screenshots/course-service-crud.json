@@ -1,0 +1,54 @@
+[
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:8082/courses",
+    "request": {
+      "name": "Java",
+      "department": "CSE"
+    },
+    "status": 201,
+    "response": {
+      "id": 1,
+      "name": "Java",
+      "department": "CSE"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8082/courses",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "name": "Java",
+        "department": "CSE"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8082/courses/1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 1,
+      "name": "Java",
+      "department": "CSE"
+    }
+  },
+  {
+    "method": "PUT",
+    "url": "http://127.0.0.1:8082/courses/1",
+    "request": {
+      "name": "Java Programming",
+      "department": "CSE"
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "name": "Java Programming",
+      "department": "CSE"
+    }
+  }
+]

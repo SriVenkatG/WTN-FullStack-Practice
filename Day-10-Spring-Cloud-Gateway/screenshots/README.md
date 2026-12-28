@@ -1,2 +1,11 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+Direct and Gateway-based requests for student, course and marks routes returned HTTP 200.
+
+## Local screenshots
+
+- [direct-versus-gateway.jpg](direct-versus-gateway.jpg)
+
+## Actual output transcripts
+
+- [direct-versus-gateway.json](direct-versus-gateway.json)

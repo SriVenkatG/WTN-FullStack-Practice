@@ -1,2 +1,7 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+Counter incremented, marks calculated (total 255, average 85, pass) and CSE search exercised.
+
+## Local screenshots
+
+- [counter-marks-search.jpg](counter-marks-search.jpg)

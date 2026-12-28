@@ -51,6 +51,10 @@ The supplied document's sample places TypeScript at Day 24 and Angular CLI at Da
 7. Both frontend integrated dashboards reach the Day 02 JPA backend on port 8080; stop the gateway first.
 8. Import postman/Student-Management.postman_collection.json. Use a fresh database for test sequences or adjust record IDs. For generated course and mark IDs, update the Postman variables.
 
+## Execution evidence
+
+See [VALIDATION.md](VALIDATION.md) for the verified day-wise results. Each day’s screenshots folder contains captured output. The MySQL verification workflow runs the actual database on GitHub Actions.
+
 ## Submission folders
 - [Database SQL](database/)
 - [Postman collection](postman/)

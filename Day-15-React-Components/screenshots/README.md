@@ -1,2 +1,7 @@
 # Execution evidence
-Images in this folder must be screenshots of actual runs. See the repository validation report for the current execution status. No expected-output mockups count as screenshots.
+
+Five student records rendered with reusable cards and components.
+
+## Local screenshots
+
+- [five-student-cards.jpg](five-student-cards.jpg)
