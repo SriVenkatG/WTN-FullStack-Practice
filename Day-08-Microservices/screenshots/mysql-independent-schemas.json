@@ -1,0 +1,77 @@
+{
+  "mysql": "+-----------+\n| VERSION() |\n+-----------+\n| 8.0.46    |\n+-----------+\n+------------+------------+-----------------+-------+--------------+\n| student_id | department | email           | marks | student_name |\n+------------+------------+-----------------+-------+--------------+\n|          1 | CSE        | anu@example.com |    85 | Anu          |\n+------------+------------+-----------------+-------+--------------+\n+----+------------+------+\n| id | department | name |\n+----+------------+------+\n|  1 | CSE        | Java |\n+----+------------+------+\n+----+-----------+-------+------------+\n| id | course_id | marks | student_id |\n+----+-----------+-------+------------+\n|  1 |         1 |    85 |          1 |\n+----+-----------+-------+------------+\n",
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8081/students",
+      "status": 201,
+      "response": {
+        "studentId": 1,
+        "studentName": "Anu",
+        "department": "CSE",
+        "email": "anu@example.com",
+        "marks": 85
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8082/courses",
+      "status": 201,
+      "response": {
+        "id": 1,
+        "name": "Java",
+        "department": "CSE"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8083/marks",
+      "status": 201,
+      "response": {
+        "id": 1,
+        "studentId": 1,
+        "courseId": 1,
+        "marks": 85
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8081/students",
+      "status": 200,
+      "response": [
+        {
+          "studentId": 1,
+          "studentName": "Anu",
+          "department": "CSE",
+          "email": "anu@example.com",
+          "marks": 85
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8082/courses",
+      "status": 200,
+      "response": [
+        {
+          "id": 1,
+          "name": "Java",
+          "department": "CSE"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8083/marks",
+      "status": 200,
+      "response": [
+        {
+          "id": 1,
+          "studentId": 1,
+          "courseId": 1,
+          "marks": 85
+        }
+      ]
+    }
+  ]
+}
