@@ -1,0 +1,104 @@
+[
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/academic/departments",
+    "request": {
+      "name": "CSE"
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "name": "CSE"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/academic/courses",
+    "request": {
+      "name": "Java"
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "name": "Java"
+    }
+  },
+  {
+    "method": "PUT",
+    "url": "http://127.0.0.1:8080/academic/students/1/address",
+    "request": {
+      "city": "Vijayawada",
+      "street": "Main street",
+      "pinCode": "520001"
+    },
+    "status": 200,
+    "response": {
+      "studentId": 1,
+      "studentName": "Anu",
+      "department": "CSE",
+      "email": "anu@example.com",
+      "marks": 85,
+      "address": {
+        "id": 1,
+        "city": "Vijayawada",
+        "street": "Main street",
+        "pinCode": "520001"
+      },
+      "departmentInfo": null,
+      "courses": []
+    }
+  },
+  {
+    "method": "PUT",
+    "url": "http://127.0.0.1:8080/academic/students/1/department/1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "studentId": 1,
+      "studentName": "Anu",
+      "department": "CSE",
+      "email": "anu@example.com",
+      "marks": 85,
+      "address": {
+        "id": 1,
+        "city": "Vijayawada",
+        "street": "Main street",
+        "pinCode": "520001"
+      },
+      "departmentInfo": {
+        "id": 1,
+        "name": "CSE"
+      },
+      "courses": []
+    }
+  },
+  {
+    "method": "PUT",
+    "url": "http://127.0.0.1:8080/academic/students/1/courses/1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "studentId": 1,
+      "studentName": "Anu",
+      "department": "CSE",
+      "email": "anu@example.com",
+      "marks": 85,
+      "address": {
+        "id": 1,
+        "city": "Vijayawada",
+        "street": "Main street",
+        "pinCode": "520001"
+      },
+      "departmentInfo": {
+        "id": 1,
+        "name": "CSE"
+      },
+      "courses": [
+        {
+          "id": 1,
+          "name": "Java"
+        }
+      ]
+    }
+  }
+]

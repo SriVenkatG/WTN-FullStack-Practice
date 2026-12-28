@@ -1,0 +1,140 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/students/page?page=0&size=2&sort=studentName",
+    "request": null,
+    "status": 200,
+    "response": {
+      "content": [
+        {
+          "studentId": 1,
+          "studentName": "Anu",
+          "department": "CSE",
+          "email": "anu@example.com",
+          "marks": 85,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        },
+        {
+          "studentId": 3,
+          "studentName": "Meena",
+          "department": "CSE",
+          "email": "meena@example.com",
+          "marks": 91,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        }
+      ],
+      "pageable": {
+        "pageNumber": 0,
+        "pageSize": 2,
+        "sort": {
+          "sorted": true,
+          "empty": false,
+          "unsorted": false
+        },
+        "offset": 0,
+        "paged": true,
+        "unpaged": false
+      },
+      "last": false,
+      "totalElements": 3,
+      "totalPages": 2,
+      "first": true,
+      "size": 2,
+      "number": 0,
+      "sort": {
+        "sorted": true,
+        "empty": false,
+        "unsorted": false
+      },
+      "numberOfElements": 2,
+      "empty": false
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/students/page?page=0&size=5&sort=marks&department=CSE",
+    "request": null,
+    "status": 200,
+    "response": {
+      "content": [
+        {
+          "studentId": 1,
+          "studentName": "Anu",
+          "department": "CSE",
+          "email": "anu@example.com",
+          "marks": 85,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        },
+        {
+          "studentId": 3,
+          "studentName": "Meena",
+          "department": "CSE",
+          "email": "meena@example.com",
+          "marks": 91,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        }
+      ],
+      "pageable": {
+        "pageNumber": 0,
+        "pageSize": 5,
+        "sort": {
+          "sorted": true,
+          "empty": false,
+          "unsorted": false
+        },
+        "offset": 0,
+        "paged": true,
+        "unpaged": false
+      },
+      "last": true,
+      "totalElements": 2,
+      "totalPages": 1,
+      "first": true,
+      "size": 5,
+      "number": 0,
+      "sort": {
+        "sorted": true,
+        "empty": false,
+        "unsorted": false
+      },
+      "numberOfElements": 2,
+      "empty": false
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/students/merit?minimum=75",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 3,
+        "studentName": "Meena",
+        "department": "CSE",
+        "email": "meena@example.com",
+        "marks": 91,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      {
+        "studentId": 1,
+        "studentName": "Anu",
+        "department": "CSE",
+        "email": "anu@example.com",
+        "marks": 85,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      }
+    ]
+  }
+]

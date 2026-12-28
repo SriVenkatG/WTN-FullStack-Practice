@@ -1,0 +1,20 @@
+[vite] connecting...
+Angular is running in development mode.
+Parent loaded student records
+ngOnChanges [student]
+ngOnInit
+ngDoCheck
+ngAfterContentInit
+ngAfterContentChecked
+ngAfterViewInit
+ngAfterViewChecked
+[vite] connected.
+ngOnChanges [student]
+ngOnDestroy: cleanup
+ngOnChanges [student]
+ngOnInit
+ngDoCheck
+ngAfterContentInit
+ngAfterContentChecked
+ngAfterViewInit
+ngAfterViewChecked

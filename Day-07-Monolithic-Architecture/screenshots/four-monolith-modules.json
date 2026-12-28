@@ -1,0 +1,87 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/students",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 1,
+        "studentName": "Anu",
+        "department": "CSE",
+        "email": "anu@example.com",
+        "marks": 85,
+        "address": {
+          "id": 1,
+          "city": "Vijayawada",
+          "street": "Main street",
+          "pinCode": "520001"
+        },
+        "departmentInfo": {
+          "id": 1,
+          "name": "CSE"
+        },
+        "courses": [
+          {
+            "id": 1,
+            "name": "Java"
+          }
+        ]
+      },
+      {
+        "studentId": 2,
+        "studentName": "Ravi",
+        "department": "ECE",
+        "email": "ravi@example.com",
+        "marks": 72,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      {
+        "studentId": 3,
+        "studentName": "Meena",
+        "department": "CSE",
+        "email": "meena@example.com",
+        "marks": 91,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/academic/courses",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "name": "Java"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/academic/departments",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "name": "CSE"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/academic/marks/1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "marks": 85,
+      "studentId": 1
+    }
+  }
+]

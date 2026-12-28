@@ -1,0 +1,114 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/students",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 1,
+        "studentName": "Anu",
+        "department": "CSE",
+        "email": "anu@example.com",
+        "marks": 85,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      {
+        "studentId": 2,
+        "studentName": "Ravi",
+        "department": "ECE",
+        "email": "ravi@example.com",
+        "marks": 72,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      {
+        "studentId": 3,
+        "studentName": "Meena",
+        "department": "CSE",
+        "email": "meena@example.com",
+        "marks": 91,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/students/department/CSE",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 1,
+        "studentName": "Anu",
+        "department": "CSE",
+        "email": "anu@example.com",
+        "marks": 85,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      {
+        "studentId": 3,
+        "studentName": "Meena",
+        "department": "CSE",
+        "email": "meena@example.com",
+        "marks": 91,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/students/name/Anu",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 1,
+        "studentName": "Anu",
+        "department": "CSE",
+        "email": "anu@example.com",
+        "marks": 85,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/students/above/75",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "studentId": 1,
+        "studentName": "Anu",
+        "department": "CSE",
+        "email": "anu@example.com",
+        "marks": 85,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      {
+        "studentId": 3,
+        "studentName": "Meena",
+        "department": "CSE",
+        "email": "meena@example.com",
+        "marks": 91,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      }
+    ]
+  }
+]

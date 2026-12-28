@@ -1,0 +1,43 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/students/999",
+    "request": null,
+    "status": 404,
+    "response": {
+      "message": "Student not found"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/students",
+    "request": {
+      "studentId": 1,
+      "studentName": "Anu",
+      "department": "CSE",
+      "email": "anu@example.com",
+      "marks": 85
+    },
+    "status": 409,
+    "response": {
+      "message": "Student already exists"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/students",
+    "request": {
+      "studentId": 9,
+      "studentName": "",
+      "department": "CSE",
+      "email": "bad",
+      "marks": 110
+    },
+    "status": 400,
+    "response": {
+      "studentName": "must not be blank",
+      "marks": "must be less than or equal to 100",
+      "email": "must be a well-formed email address"
+    }
+  }
+]
