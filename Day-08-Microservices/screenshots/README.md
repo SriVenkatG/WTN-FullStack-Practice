@@ -1,6 +1,6 @@
 # Execution evidence
 
-All three independent services passed local CRUD and the GitHub Actions test verified actual records in separate MySQL schemas.
+All three independent services passed local CRUD, 15 Newman assertions, and actual MySQL schema verification.
 
 ## Local screenshots
 
@@ -25,3 +25,8 @@ All three independent services passed local CRUD and the GitHub Actions test ver
 
 - [Verified independent MySQL schemas screenshot](mysql-independent-schemas.jpg)
 - [Actual MySQL responses and records](mysql-independent-schemas.json)
+
+## Additional runtime audit
+
+- [independent-services-newman.jpg](independent-services-newman.jpg)
+- [independent-services-newman.json](independent-services-newman.json)

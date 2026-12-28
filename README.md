@@ -53,7 +53,7 @@ The supplied document's sample places TypeScript at Day 24 and Angular CLI at Da
 
 ## Execution evidence
 
-See [VALIDATION.md](VALIDATION.md) for the verified day-wise results. Each day’s screenshots folder contains captured output. The MySQL verification workflow runs the actual database on GitHub Actions.
+See [VALIDATION.md](VALIDATION.md) for the verified day-wise results and [EXERCISE-AUDIT.md](EXERCISE-AUDIT.md) for the mapping of all 147 numbered lab exercises. Each day’s screenshots folder contains captured output. The MySQL verification workflow runs the actual database on GitHub Actions.
 
 ## Submission folders
 - [Database SQL](database/)

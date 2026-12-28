@@ -1,0 +1,20 @@
+{
+  "Day 17": [
+    "Class mounted",
+    "Function mounted",
+    "Value changed: ",
+    "Class updated",
+    "Value changed: Audit lifecycle",
+    "Class unmounted",
+    "Function unmounted",
+    "Class mounted",
+    "Function mounted",
+    "Value changed: Audit lifecycle"
+  ],
+  "Day 18": "Five required errors, bad email and short roll number verified",
+  "Day 20": "Protected dashboard accessible after context sign-in",
+  "Day 22": "Live API data filtered by student name",
+  "Day 30": "Add, get by ID, update and delete observed",
+  "Day 33": "Add verified by backend GET; displayed filter, name sorting and next page verified",
+  "Day 06": "GET /students executed from Swagger UI; HTTP 200 received"
+}
