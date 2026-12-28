@@ -1,0 +1,52 @@
+name: Verify MySQL lab
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/mysql-verification.yml
+permissions:
+  contents: write
+jobs:
+  mysql-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Start disposable MySQL
+        run: |
+          docker run -d --name wtn-mysql -e MYSQL_ROOT_PASSWORD=wtn-lab-local -e MYSQL_ROOT_HOST=% -p 3306:3306 mysql:8.0
+          for i in $(seq 1 60); do
+            if docker exec wtn-mysql mysql -uroot -pwtn-lab-local -e 'SELECT VERSION()' >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          docker exec -i wtn-mysql mysql -uroot -pwtn-lab-local < database/init.sql
+      - name: Test and run JPA application
+        run: |
+          mvn -B -f Day-02-Spring-Data-JPA/pom.xml package
+          DB_USER=root DB_PASSWORD=wtn-lab-local java -jar Day-02-Spring-Data-JPA/target/student-jpa-1.0.0.jar > /tmp/jpa.log 2>&1 &
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:8080/students; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/jpa.log
+          exit 1
+      - name: Capture verified MySQL evidence
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python scripts/verify_mysql.py
+      - name: Save actual screenshots to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Day-02-Spring-Data-JPA/screenshots/mysql-verified.* Day-13-GenAI-Backend-Evaluation/screenshots/mysql-verified-queries.*
+          if ! git diff --cached --quiet; then
+            git commit -m "Record verified MySQL lab output"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
