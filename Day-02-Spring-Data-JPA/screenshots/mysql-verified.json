@@ -1,0 +1,86 @@
+{
+  "mysql": "+-----------+\n| VERSION() |\n+-----------+\n| 8.0.46    |\n+-----------+\n+---------------------+\n| Tables_in_studentdb |\n+---------------------+\n| address             |\n| course              |\n| department          |\n| student             |\n| student_courses     |\n+---------------------+\n+------------+--------------+------------+------------------+-------+\n| student_id | student_name | department | email            | marks |\n+------------+--------------+------------+------------------+-------+\n|          1 | Anu          | CSE        | anu@example.com  |    85 |\n|          2 | Ravi         | ECE        | ravi@example.com |    72 |\n+------------+--------------+------------+------------------+-------+\n",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/students",
+      "status": 201,
+      "response": {
+        "studentId": 1,
+        "studentName": "Anu",
+        "department": "CSE",
+        "email": "anu@example.com",
+        "marks": 85,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/students",
+      "status": 201,
+      "response": {
+        "studentId": 2,
+        "studentName": "Ravi",
+        "department": "ECE",
+        "email": "ravi@example.com",
+        "marks": 72,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/students/department/CSE",
+      "status": 200,
+      "response": [
+        {
+          "studentId": 1,
+          "studentName": "Anu",
+          "department": "CSE",
+          "email": "anu@example.com",
+          "marks": 85,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/students/name/Anu",
+      "status": 200,
+      "response": [
+        {
+          "studentId": 1,
+          "studentName": "Anu",
+          "department": "CSE",
+          "email": "anu@example.com",
+          "marks": 85,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/students/above/75",
+      "status": 200,
+      "response": [
+        {
+          "studentId": 1,
+          "studentName": "Anu",
+          "department": "CSE",
+          "email": "anu@example.com",
+          "marks": 85,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        }
+      ]
+    }
+  ]
+}
