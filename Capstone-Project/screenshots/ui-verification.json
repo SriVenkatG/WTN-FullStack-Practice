@@ -1,0 +1,26 @@
+{
+  "passed": 20,
+  "captured": [
+    "01-home-search",
+    "02-passenger-registration",
+    "03-bus-search-results",
+    "04-seat-selection",
+    "05-payment-checkout",
+    "06-payment-declined",
+    "07-booking-confirmed",
+    "08-booking-history",
+    "09-kafka-confirmation",
+    "10-cancellation-refund",
+    "11-kafka-cancellation",
+    "12-admin-dashboard",
+    "13-operator-management",
+    "14-bus-management",
+    "15-route-management",
+    "16-schedule-management",
+    "17-payment-records",
+    "18-eureka-service-registry",
+    "19-openapi-booking-service",
+    "20-responsive-mobile"
+  ],
+  "pdf_downloaded": true
+}

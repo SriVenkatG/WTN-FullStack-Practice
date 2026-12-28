@@ -1,0 +1,199 @@
+{
+  "passed": 35,
+  "checks": [
+    {
+      "check": "Route search returns future buses",
+      "result": "PASS",
+      "details": {
+        "date": "2026-12-29",
+        "schedules": 3
+      }
+    },
+    {
+      "check": "Passenger registration issues passenger JWT",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Login",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Invalid credentials rejected",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Duplicate registration rejected",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Unauthorized access rejected",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Passenger cannot create operators",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Passenger profile created by AuthService",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Passenger profile update",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Seat map returns real capacity",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Reservation held and server calculates fare",
+      "result": "PASS",
+      "details": {
+        "booking": "WL-2652ACE1F943",
+        "total": 1300.0,
+        "seats": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "check": "Double-booking prevented",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Booking ownership enforced",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Invalid seats rejected",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Declined test payment does not confirm",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Hold remains active after declined payment",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Successful reservation and test payment",
+      "result": "PASS",
+      "details": {
+        "reference": "WL-2652ACE1F943",
+        "transaction": "TEST-PAY-4FBCD0AA-EE0"
+      }
+    },
+    {
+      "check": "Payment retry is idempotent",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Payment persisted in independent service",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "E-ticket downloadable PDF",
+      "result": "PASS",
+      "details": {
+        "bytes": 1524
+      }
+    },
+    {
+      "check": "Kafka confirmation consumed and stored",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Booking history contains confirmed reservation",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Cancellation produces test refund",
+      "result": "PASS",
+      "details": {
+        "refund": "TEST-REF-A08EA4FE-EA9"
+      }
+    },
+    {
+      "check": "Refund persisted",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Cancellation is idempotent",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Cancelled seats released",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Kafka cancellation notification consumed",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Notification mark as read",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Admin operator create/update",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Admin bus create/update",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Admin route create/update",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Admin schedule create/update",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Admin deactivation retains inactive records",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Admin can review bookings and payments",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Concurrent seat claims have exactly one winner",
+      "result": "PASS",
+      "details": {
+        "successful_claims": 1
+      }
+    }
+  ]
+}

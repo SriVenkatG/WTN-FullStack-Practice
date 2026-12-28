@@ -1,0 +1,33 @@
+{
+  "tests": 16,
+  "suites": [
+    {
+      "suite": "com.wayline.auth.AuthServiceTest",
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.wayline.booking.BookingServiceTest",
+      "tests": 5,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.wayline.shared.JwtServiceTest",
+      "tests": 4,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.wayline.payment.PaymentServiceTest",
+      "tests": 4,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  ]
+}
