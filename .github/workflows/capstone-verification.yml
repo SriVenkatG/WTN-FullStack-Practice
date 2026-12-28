@@ -93,6 +93,30 @@ jobs:
           for port in 8080 8081 8082 8083 8084 8085 8086 8087; do wait_http "http://127.0.0.1:$port/actuator/health"; done
           npm run dev --prefix frontend -- --host 127.0.0.1 > /tmp/wayline-logs/frontend.log 2>&1 &
           wait_http http://127.0.0.1:5173
+          python - <<'PYTHON'
+          import json, time, urllib.request
+          names = {"AUTH-SERVICE","PASSENGER-SERVICE","BUS-SERVICE","ROUTE-SERVICE","BOOKING-SERVICE","PAYMENT-SERVICE","NOTIFICATION-SERVICE","API-GATEWAY"}
+          for _ in range(45):
+              try:
+                  req=urllib.request.Request("http://127.0.0.1:8761/eureka/apps",headers={"Accept":"application/json"})
+                  with urllib.request.urlopen(req,timeout=5) as response:
+                      registry=json.load(response)["applications"].get("application",[])
+                  if isinstance(registry,dict): registry=[registry]
+                  ready=set()
+                  for a in registry:
+                      instances=a.get("instance",[])
+                      if isinstance(instances,dict): instances=[instances]
+                      if any(i.get("status")=="UP" for i in instances): ready.add(a["name"])
+                  if names.issubset(ready):
+                      print("All eight clients registered and UP in Eureka:",sorted(ready))
+                      time.sleep(8)
+                      break
+              except Exception as error:
+                  print("Waiting for Eureka:",str(error)[:100])
+              time.sleep(4)
+          else:
+              raise RuntimeError("Eureka clients failed to register")
+          PYTHON
       - name: Verify real API workflow
         run: python scripts/verify_api.py
       - name: Run browser workflow

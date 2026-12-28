@@ -48,6 +48,8 @@ def login_admin():
             # Confirm that discovery has registered the bus, route, and booking services.
             for path in ["/buses/operators", "/routes", "/bookings"]:
                 call(path, token=token)
+            # Gateway readiness does not guarantee that every downstream client has fetched its registry.
+            time.sleep(10)
             return token
         except Exception as e:
             if i == 74:
@@ -56,8 +58,19 @@ def login_admin():
             time.sleep(4)
 
 def populate(token):
-    def get(path): return call(path, token=token)
-    def post(path, body): return call(path, "POST", body, token)
+    def ready_call(path, method="GET", body=None):
+        for attempt in range(12):
+            try:
+                return call(path, method, body, token)
+            except RuntimeError as error:
+                # A discovery 503 happens before the service processes this seed request.
+                # Let Eureka clients refresh rather than failing a clean start.
+                if ": 503 " not in str(error) or attempt == 11:
+                    raise
+                print("Discovery warming up:", str(error)[:160], flush=True)
+                time.sleep(5)
+    def get(path): return ready_call(path)
+    def post(path, body): return ready_call(path, "POST", body)
     operators = get("/buses/operators")
     operator_specs = [("Riverline Coaches", "dispatch@riverline.example", "9000000001"), ("Deccan Horizon", "dispatch@deccanhorizon.example", "9000000002"), ("Coastway Transit", "dispatch@coastway.example", "9000000003")]
     ops={}
