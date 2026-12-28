@@ -1,0 +1,155 @@
+name: wayline
+x-backend-env: &backend-env
+  DB_HOST: mysql
+  DB_USER: wayline
+  DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+  JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+  INTERNAL_KEY: ${INTERNAL_KEY:?Set INTERNAL_KEY in .env}
+  EUREKA_URL: http://discovery-server:8761/eureka/
+  KAFKA_BOOTSTRAP: kafka:9092
+  ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@wayline.local}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: wayline_auth
+      MYSQL_USER: wayline
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-schemas.sql:ro
+      - ./database/grant.sh:/docker-entrypoint-initdb.d/02-grants.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL","mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  kafka:
+    image: apache/kafka:3.7.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    volumes:
+      - kafka_data:/tmp/kraft-combined-logs
+  discovery-server:
+    build:
+      context: backend
+      args: {SERVICE: discovery-server}
+    ports: ["127.0.0.1:8761:8761"]
+  api-gateway:
+    build:
+      context: backend
+      args: {SERVICE: api-gateway}
+    environment:
+      EUREKA_URL: http://discovery-server:8761/eureka/
+    depends_on: [discovery-server]
+    ports: ["127.0.0.1:8080:8080"]
+  auth-service:
+    build:
+      context: backend
+      args: {SERVICE: auth-service}
+    environment: *backend-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+      kafka:
+        condition: service_started
+    ports: ["127.0.0.1:8081:8081"]
+  passenger-service:
+    build:
+      context: backend
+      args: {SERVICE: passenger-service}
+    environment: *backend-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+      kafka:
+        condition: service_started
+    ports: ["127.0.0.1:8082:8082"]
+  bus-service:
+    build:
+      context: backend
+      args: {SERVICE: bus-service}
+    environment: *backend-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+      kafka:
+        condition: service_started
+    ports: ["127.0.0.1:8083:8083"]
+  route-service:
+    build:
+      context: backend
+      args: {SERVICE: route-service}
+    environment: *backend-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+      kafka:
+        condition: service_started
+    ports: ["127.0.0.1:8084:8084"]
+  booking-service:
+    build:
+      context: backend
+      args: {SERVICE: booking-service}
+    environment: *backend-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+      kafka:
+        condition: service_started
+    ports: ["127.0.0.1:8085:8085"]
+  payment-service:
+    build:
+      context: backend
+      args: {SERVICE: payment-service}
+    environment: *backend-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+      kafka:
+        condition: service_started
+    ports: ["127.0.0.1:8086:8086"]
+  notification-service:
+    build:
+      context: backend
+      args: {SERVICE: notification-service}
+    environment: *backend-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+      kafka:
+        condition: service_started
+    ports: ["127.0.0.1:8087:8087"]
+  frontend:
+    build: frontend
+    depends_on: [api-gateway]
+    ports: ["127.0.0.1:3000:80"]
+volumes:
+  mysql_data:
+  kafka_data:

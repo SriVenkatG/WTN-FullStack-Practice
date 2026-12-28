@@ -60,4 +60,4 @@ See [VALIDATION.md](VALIDATION.md) for the verified day-wise results and [EXERCI
 - [Postman collection](postman/)
 - [Backend architecture](Day-13-GenAI-Backend-Evaluation/architecture.md)
 - [Validation report](VALIDATION.md)
-- [Individual capstone](Capstone-Project/) — pending assigned title.
+- [Individual capstone — Wayline Online Bus Ticket Reservation System](Capstone-Project/README.md).
