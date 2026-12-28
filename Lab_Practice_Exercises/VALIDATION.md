@@ -10,7 +10,7 @@
 - Kafka was tested using a local standalone broker; the supplied Compose configuration is for setup on a computer with Docker.
 - Local Java builds used Java 21 with source/target 17 because this workspace lacked the full JDK release-symbol archive; GitHub Actions uses a full JDK 17.
 - API screenshots include captured HTTP response transcripts and Swagger; Newman runs the supplied Postman collection in CLI form. No fabricated Postman GUI screenshots.
-- The separately assigned [Wayline capstone](Capstone-Project/README.md) is implemented and has its own [execution report](Capstone-Project/screenshots/RUN-REPORT.md). The figures above describe the lab exercises only.
+- The separately assigned [Wayline capstone](../Capstone_Project/README.md) is implemented and has its own [execution report](../Capstone_Project/screenshots/RUN-REPORT.md). The figures above describe the lab exercises only.
 
 ## Day-wise evidence
 

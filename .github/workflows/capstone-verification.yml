@@ -4,10 +4,10 @@ on:
   push:
     paths:
       - '.github/workflows/capstone-verification.yml'
-      - 'Capstone-Project/backend/**'
-      - 'Capstone-Project/frontend/**'
-      - 'Capstone-Project/scripts/**'
-      - 'Capstone-Project/database/**'
+      - 'Capstone_Project/backend/**'
+      - 'Capstone_Project/frontend/**'
+      - 'Capstone_Project/scripts/**'
+      - 'Capstone_Project/database/**'
 concurrency:
   group: wayline-capstone-verification
   cancel-in-progress: false
@@ -26,7 +26,7 @@ jobs:
       WAYLINE_WEB: http://127.0.0.1:5173
     defaults:
       run:
-        working-directory: Capstone-Project
+        working-directory: Capstone_Project
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -34,12 +34,12 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-          cache-dependency-path: Capstone-Project/backend/**/pom.xml
+          cache-dependency-path: Capstone_Project/backend/**/pom.xml
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: Capstone-Project/frontend/package-lock.json
+          cache-dependency-path: Capstone_Project/frontend/package-lock.json
       - name: Generate isolated runtime credentials
         run: |
           python - <<'PYTHON'
@@ -134,7 +134,7 @@ jobs:
         with:
           name: wayline-test-evidence
           path: |
-            Capstone-Project/screenshots/
+            Capstone_Project/screenshots/
             /tmp/wayline-logs/
       - name: Commit verified screenshots
         if: success()
@@ -142,7 +142,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
-          if ! git -C .. diff --quiet "$GITHUB_SHA" origin/main -- Capstone-Project/backend Capstone-Project/frontend Capstone-Project/scripts Capstone-Project/database .github/workflows/capstone-verification.yml; then
+          if ! git -C .. diff --quiet "$GITHUB_SHA" origin/main -- Capstone_Project/backend Capstone_Project/frontend Capstone_Project/scripts Capstone_Project/database .github/workflows/capstone-verification.yml; then
             echo "A newer source revision exists. Evidence remains in this run's artifact."
             exit 0
           fi

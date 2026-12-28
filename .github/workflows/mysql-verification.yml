@@ -10,6 +10,9 @@ jobs:
   mysql-lab:
     runs-on: ubuntu-latest
     timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: Lab_Practice_Exercises
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -17,6 +20,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+          cache-dependency-path: Lab_Practice_Exercises/**/pom.xml
       - name: Start disposable MySQL
         run: |
           docker run -d --name wtn-mysql -e MYSQL_ROOT_PASSWORD=wtn-lab-local -e MYSQL_ROOT_HOST=% -p 3306:3306 mysql:8.0

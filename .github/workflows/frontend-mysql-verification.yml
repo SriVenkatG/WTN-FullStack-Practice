@@ -10,6 +10,9 @@ jobs:
   frontend-mysql:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Lab_Practice_Exercises
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -17,6 +20,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+          cache-dependency-path: Lab_Practice_Exercises/**/pom.xml
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
