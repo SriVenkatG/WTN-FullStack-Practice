@@ -2,10 +2,10 @@
 
 ## Summary
 - **32/32 described lab topics:** source and execution screenshot folder present. The document’s example skips Day 23; there was no separately identified topic to implement for that day.
-- **55 local execution screenshots** plus actual MySQL screenshots produced by the GitHub Actions verification. Screenshots of error/validation states are intentionally labelled.
+- **58 execution screenshots**: 55 locally captured and 3 captured by the successful GitHub Actions MySQL verification. Screenshots of error/validation states are intentionally labelled.
 - **7 Spring Boot projects packaged successfully** (Day 01, Day 02, Student, Course, Marks, Eureka and Gateway); 8 JPA/service/MockMvc tests and 3 independent service unit tests passed.
 - **React and Angular production builds, TypeScript execution, Node HTTP test** passed.
-- **MySQL verification:** [GitHub Actions run 1](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52243889676) completed successfully; it wrote evidence to Day 02 and Day 13. [Run 2](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52244346994) adds verification of the independent services against separate MySQL databases. Check the run for its live conclusion.
+- **MySQL verification:** [GitHub Actions run 1](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52243889676) completed successfully; it wrote evidence to Day 02 and Day 13. [Run 2](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52244346994) also completed successfully: all three independent services stored and retrieved records from their own MySQL schema, and screenshot evidence was committed.
 - Kafka was tested using a local standalone broker; the supplied Compose configuration is for setup on a computer with Docker.
 - Local Java builds used Java 21 with source/target 17 because this workspace lacked the full JDK release-symbol archive; GitHub Actions uses a full JDK 17.
 - API screenshots include captured HTTP response transcripts and Swagger; Newman runs the supplied Postman collection in CLI form. No fabricated Postman GUI screenshots.
@@ -22,7 +22,7 @@
 | 05 | 6 Mockito/JUnit service tests and 2 MockMvc integration tests passed. | [screenshots](Day-05-Spring-Testing/screenshots/) |
 | 06 | Swagger UI and OpenAPI document opened from running backend. | [screenshots](Day-06-OpenAPI/screenshots/) |
 | 07 | Student, Course, Department and Marks modules returned actual monolith responses. | [screenshots](Day-07-Monolithic-Architecture/screenshots/) |
-| 08 | All three independent Spring Boot services ran and passed CRUD with H2; three separate MySQL schemas are configured. | [screenshots](Day-08-Microservices/screenshots/) |
+| 08 | All three independent Spring Boot services ran and passed CRUD with H2; separately, actual MySQL schemas were verified with stored and retrieved records in the GitHub Actions runner. | [screenshots](Day-08-Microservices/screenshots/) |
 | 09 | All three services registered with Eureka; OpenFeign and LoadBalancer returned the Course Service result. | [screenshots](Day-09-Netflix-Eureka/screenshots/) |
 | 10 | Direct and Gateway-based requests for student, course and marks routes returned HTTP 200. | [screenshots](Day-10-Spring-Cloud-Gateway/screenshots/) |
 | 11 | Course Service stopped; fallback observed; actuator showed OPEN, HALF_OPEN and CLOSED during failure and recovery. | [screenshots](Day-11-Resilience4J/screenshots/) |

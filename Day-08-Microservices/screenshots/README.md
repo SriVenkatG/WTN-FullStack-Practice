@@ -1,6 +1,6 @@
 # Execution evidence
 
-All three independent Spring Boot services ran and passed CRUD with H2; three separate MySQL schemas are configured.
+All three independent services passed local CRUD and the GitHub Actions test verified actual records in separate MySQL schemas.
 
 ## Local screenshots
 
@@ -22,3 +22,6 @@ All three independent Spring Boot services ran and passed CRUD with H2; three se
 - [delete-students.json](delete-students.json)
 - [marks-service-crud.json](marks-service-crud.json)
 - [student-service-crud.json](student-service-crud.json)
+
+- [Verified independent MySQL schemas screenshot](mysql-independent-schemas.jpg)
+- [Actual MySQL responses and records](mysql-independent-schemas.json)
