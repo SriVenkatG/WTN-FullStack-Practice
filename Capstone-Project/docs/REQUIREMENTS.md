@@ -3,7 +3,7 @@
 | Assigned requirement | Implementation / evidence |
 |---|---|
 | Passenger registration and login | AuthService + PassengerService; BCrypt, JWT, profile forms; browser registration and API verification |
-| Bus and Operator Management | BusService, admin operator/bus CRUD and safe deactivation |
+| Bus and Operator Management | BusService, admin operator/bus CRUD and future-schedule-aware deactivation |
 | Route and Schedule Management | RouteService; admin routes, schedule timing/overlap and fare validation |
 | Bus Search | RouteService searches origin, destination and travel date; filtering and sorting in React |
 | Seat Availability and Selection | BookingService real seat claims, visual coach layout, 1–6 seats, 10-minute hold, conflict prevention |

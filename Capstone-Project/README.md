@@ -6,13 +6,13 @@ Wipro TalentNext Phase 2 | Individual Capstone Project 14. A passenger can searc
 
 Requirements: Docker Desktop / Docker Engine with Compose, Python 3 (for the optional data seed), and about 6 GB free RAM. The repository contains source code, not bundled build dependencies.
 
-1. In a terminal open this folder, then create the local environment file:
+1. In a terminal open this folder, then generate unique credentials:
 
    ```bash
-   cp .env.example .env
+   python scripts/configure.py
    ```
 
-   On Windows PowerShell use `Copy-Item .env.example .env`. Fill in all blank passwords and secrets in `.env`. Set a unique admin password of at least 8 characters, a JWT secret of at least 32 bytes and an internal service key of at least 24 characters. Use different, randomly generated strings for each value. Keep the file private and do not commit it.
+   The script safely generates private random credentials in `.env` and will not overwrite an existing file. Alternatively, copy `.env.example` to `.env` and fill all blank values yourself. Keep the file private and do not commit it.
 
 2. Start the nine backend applications, MySQL, Kafka and the frontend:
 

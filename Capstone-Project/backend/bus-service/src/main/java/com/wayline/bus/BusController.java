@@ -1,5 +1,6 @@
 package com.wayline.bus;
 import com.wayline.shared.ApiError;
+import com.wayline.shared.ServiceClient;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.util.List;
@@ -12,7 +13,8 @@ import org.springframework.web.bind.annotation.*;
 public class BusController {
     private final BusRepository buses;
     private final OperatorRepository operators;
-    BusController(BusRepository buses,OperatorRepository operators){this.buses=buses;this.operators=operators;}
+    private final ServiceClient services;
+    BusController(BusRepository buses,OperatorRepository operators,ServiceClient services){this.buses=buses;this.operators=operators;this.services=services;}
     public record OperatorInput(@NotBlank @Size(max=100) String name,@NotBlank @Email String email,@NotBlank @Pattern(regexp="[+0-9][0-9]{9,14}") String phone){}
     public record BusInput(@NotBlank @Size(max=25) String registration,@NotNull Long operatorId,
         @NotBlank @Pattern(regexp="AC_SEATER|NON_AC_SEATER|AC_SLEEPER") String type,@Min(12) @Max(60) int capacity){}
@@ -24,7 +26,7 @@ public class BusController {
     @PutMapping("/api/buses/operators/{id}") @PreAuthorize("hasRole('ADMIN')") @Transactional
     public Operator updateOperator(@PathVariable long id,@Valid @RequestBody OperatorInput r){Operator o=operator(id);o.name=r.name().trim();o.email=r.email();o.phone=r.phone();return o;}
     @DeleteMapping("/api/buses/operators/{id}") @PreAuthorize("hasRole('ADMIN')") @ResponseStatus(HttpStatus.NO_CONTENT) @Transactional
-    public void disableOperator(@PathVariable long id){operator(id).active=false;}
+    public void disableOperator(@PathVariable long id){for(Bus bus:buses.findByOperatorId(id))ensureNoFutureTrips(bus.id);operator(id).active=false;}
     @GetMapping("/api/buses") @PreAuthorize("hasRole('ADMIN')")
     public List<BusView> list(){return buses.findAll().stream().map(this::view).toList();}
     @PostMapping("/api/buses") @PreAuthorize("hasRole('ADMIN')") @ResponseStatus(HttpStatus.CREATED)
@@ -32,7 +34,8 @@ public class BusController {
     @PutMapping("/api/buses/{id}") @PreAuthorize("hasRole('ADMIN')") @Transactional
     public BusView edit(@PathVariable long id,@RequestBody @Valid BusInput r){Bus b=bus(id);apply(b,r);return view(b);}
     @DeleteMapping("/api/buses/{id}") @PreAuthorize("hasRole('ADMIN')") @ResponseStatus(HttpStatus.NO_CONTENT) @Transactional
-    public void disable(@PathVariable long id){bus(id).active=false;}
+    public void disable(@PathVariable long id){Bus b=bus(id);ensureNoFutureTrips(id);b.active=false;}
+    private void ensureNoFutureTrips(long id){if(Boolean.TRUE.equals(services.get("route-service","/internal/schedules/bus/"+id+"/has-future",Boolean.class)))throw ApiError.conflict("Deactivate the bus's future schedules before deactivating this record.");}
     @GetMapping("/internal/buses/{id}") public BusView internal(@PathVariable long id){return view(bus(id));}
     private void apply(Bus bus,BusInput r){
         Operator o=operator(r.operatorId());if(!o.active)throw ApiError.bad("Select an active operator.");

@@ -5,6 +5,8 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.PessimisticLockingFailureException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
@@ -24,10 +26,12 @@ public class ErrorAdvice {
         e.getBindingResult().getFieldErrors().forEach(err -> fields.put(err.getField(),err.getDefaultMessage()));
         return ResponseEntity.badRequest().body(Map.of("message","Please check the highlighted fields.","fields",fields));
     }
-    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ExceptionHandler({HttpMessageNotReadableException.class,MethodArgumentTypeMismatchException.class})
     public ResponseEntity<Map<String,String>> malformed() { return ResponseEntity.badRequest().body(Map.of("message","Invalid request format")); }
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Map<String,String>> duplicate() { return ResponseEntity.status(409).body(Map.of("message","A conflicting record already exists. Please refresh and retry.")); }
+    @ExceptionHandler({PessimisticLockingFailureException.class,jakarta.persistence.PessimisticLockException.class,jakarta.persistence.LockTimeoutException.class})
+    public ResponseEntity<Map<String,String>> concurrent() { return ResponseEntity.status(409).body(Map.of("message","The record is being modified. Refresh and retry.")); }
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<Map<String,String>> denied() { return ResponseEntity.status(403).body(Map.of("message","You do not have permission for this action.")); }
     @ExceptionHandler(Exception.class)

@@ -3,7 +3,7 @@ import jakarta.persistence.*;
 import java.time.*;
 import java.math.BigDecimal;
 @Entity
-@Table(name="bookings",indexes={@Index(columnList="passenger_id"),@Index(columnList="schedule_id")})
+@Table(name="bookings",indexes={@Index(columnList="passenger_id"),@Index(columnList="schedule_id"),@Index(columnList="status,expires_at")})
 public class Booking {
     @Id public String reference;
     @Column(name="passenger_id",nullable=false) public String passengerId;
@@ -25,7 +25,7 @@ public class Booking {
     public String transactionReference;
     public String refundReference;
     public Instant createdAt;
-    public Instant expiresAt;
+    @Column(name="expires_at") public Instant expiresAt;
     public Instant updatedAt;
     protected Booking(){}
 }

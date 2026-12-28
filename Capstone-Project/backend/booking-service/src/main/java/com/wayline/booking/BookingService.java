@@ -49,7 +49,14 @@ public class BookingService {
         b.status="HELD";b.createdAt=Instant.now();b.updatedAt=b.createdAt;b.expiresAt=b.createdAt.plusSeconds(600);
         entityManager.persist(b);
         for(int seat:chosen)entityManager.persist(new SeatClaim(scheduleId,seat,b.reference));
-        entityManager.flush();
+        try { entityManager.flush(); }
+        catch (jakarta.persistence.PersistenceException e) {
+            for(Throwable cause=e;cause!=null;cause=cause.getCause()){
+                if(cause instanceof org.hibernate.exception.ConstraintViolationException)
+                    throw ApiError.conflict("One or more selected seats are no longer available.");
+            }
+            throw e;
+        }
         return view(b);
     }
     static List<Integer> validateSeats(List<Integer> chosen,int capacity){
