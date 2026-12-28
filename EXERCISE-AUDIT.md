@@ -2,7 +2,7 @@
 
 Audit against the supplied Wipro TalentNext day-wise hands-on exercise document (excluding the separately assigned capstone). There are 147 numbered exercise prompts in 32 lab topics. Each section below identifies the original prompts and the corresponding submission folder. The prompts are mapped to the day’s shared source, guide and evidence; not every individual bullet or command has its own screenshot.
 
-The screenshots are actual captured browser pages or readable displays of actual execution transcripts. Postman collection tests use Newman CLI, not the Postman desktop GUI. The initial frontend runtime tests used the H2 demo backend; real MySQL database verification is documented separately. The code was prepared with AI assistance and should be reviewed and understood before submission. Capstone is reserved pending the assigned title.
+The screenshots are actual captured browser pages or readable displays of actual execution transcripts. Postman collection tests use Newman CLI, not the Postman desktop GUI. The initial frontend runtime tests used the H2 demo backend; [follow-up GitHub Actions verification](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52246265337) confirmed both actual frontends against a real MySQL-backed Spring Boot API. The code was prepared with AI assistance and should be reviewed and understood before submission. Capstone is reserved pending the assigned title.
 
 For measured execution results and reproduction refer to [VALIDATION.md](VALIDATION.md).
 

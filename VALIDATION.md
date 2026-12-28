@@ -2,10 +2,11 @@
 
 ## Summary
 - **147 numbered exercises across 32/32 described lab topics:** source and execution screenshot folder present. The document’s example skips Day 23; there was no separately identified topic to implement for that day.
-- **68 execution screenshots**: 65 locally captured (including 10 additional audit screenshots) and 3 captured by the successful GitHub Actions MySQL verification. Screenshots of error/validation states are intentionally labelled.
+- **70 execution screenshots**: 65 locally captured (including 10 additional audit screenshots) and 5 captured by successful GitHub Actions MySQL verification. Screenshots of error/validation states are intentionally labelled.
 - **7 Spring Boot projects packaged successfully** (Day 01, Day 02, Student, Course, Marks, Eureka and Gateway); 8 JPA/service/MockMvc tests and 3 independent service unit tests passed.
 - **React and Angular production builds, TypeScript execution, Node HTTP test** passed.
 - **MySQL verification:** [GitHub Actions run 1](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52243889676) completed successfully; it wrote evidence to Day 02 and Day 13. [Run 2](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52244346994) also completed successfully: all three independent services stored and retrieved records from their own MySQL schema, and screenshot evidence was committed.
+- **MySQL-to-frontend verification:** [GitHub Actions run 3](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52246265337) passed; both React and Angular displayed a real student record from MySQL via Spring Boot. Matching SQL, API response, and browser screenshots are committed.
 - Kafka was tested using a local standalone broker; the supplied Compose configuration is for setup on a computer with Docker.
 - Local Java builds used Java 21 with source/target 17 because this workspace lacked the full JDK release-symbol archive; GitHub Actions uses a full JDK 17.
 - API screenshots include captured HTTP response transcripts and Swagger; Newman runs the supplied Postman collection in CLI form. No fabricated Postman GUI screenshots.
@@ -36,7 +37,7 @@
 | 19 | HOC-wrapped lists rendered; render prop counter incremented. | [screenshots](Day-19-React-HOC-Render-Props/screenshots/) |
 | 20 | Protected route redirected, Context login succeeded, and authenticated dashboard displayed actual student records. | [screenshots](Day-20-React-Context-Router/screenshots/) |
 | 21 | Nested student profile navigation exercised; Node HTTP JSON endpoint plus one automated test passed. | [screenshots](Day-21-React-Routing-NodeJS/screenshots/) |
-| 22 | React actual REST backend list/create/update/delete exercised; search verified against live API records; error and loading states implemented. | [screenshots](Day-22-React-API-Integration/screenshots/) |
+| 22 | React actual REST backend list/create/update/delete exercised; search verified against live API records; error and loading states implemented; MySQL-backed dashboard confirmed in GitHub Actions. | [screenshots](Day-22-React-API-Integration/screenshots/) |
 | 24 | TypeScript compiled and executed; class/inheritance/interface/typed data demonstration printed results. | [screenshots](Day-24-TypeScript/screenshots/) |
 | 25 | Angular CLI build succeeded; home/header/footer rendered. | [screenshots](Day-25-Angular-CLI/screenshots/) |
 | 26 | Profile two-way binding and local update exercised. | [screenshots](Day-26-Angular-Data-Binding/screenshots/) |
@@ -44,14 +45,14 @@
 | 28 | Parent/child selected student changed through EventEmitter. | [screenshots](Day-28-Angular-Component-Communication/screenshots/) |
 | 29 | Child lifecycle toggle executed; captured console logs show hook execution. | [screenshots](Day-29-Angular-Lifecycle/screenshots/) |
 | 30 | Service injection and local add, read-by-ID, update and delete exercised. | [screenshots](Day-30-Angular-Services-DI/screenshots/) |
-| 31 | HttpClient received live students and the dynamic student page received backend data. | [screenshots](Day-31-Angular-Routing-REST/screenshots/) |
+| 31 | HttpClient received live students, the dynamic student page received backend data, and GitHub Actions confirmed actual MySQL student records displayed through the backend API. | [screenshots](Day-31-Angular-Routing-REST/screenshots/) |
 | 32 | Template-driven and reactive forms submitted to real Spring Boot API; invalid fields displayed validation errors. | [screenshots](Day-32-Angular-Forms/screenshots/) |
 | 33 | Angular Material table loaded live API records; dialog opened; add, edit, delete, search, sorting and pagination exercised. | [screenshots](Day-33-Angular-Material/screenshots/) |
 
 ## Follow-up audit
 - See [EXERCISE-AUDIT.md](EXERCISE-AUDIT.md) for all 147 numbered prompts and the corresponding source/evidence directories.
 - See [audit-runtime-results.json](audit-runtime-results.json) for the targeted repeat checks.
-- Some screenshots combine several sub-exercises; installation, understanding and architecture prompts are documented in the source and guide. Local React/Angular runtime evidence uses the H2 demo database, and MySQL was separately verified. Newman is the genuine Postman collection CLI, not a screenshot of the desktop application.
+- Some screenshots combine several sub-exercises; installation, understanding and architecture prompts are documented in the source and guide. The original local React/Angular runtime evidence uses the H2 demo database; the follow-up GitHub Actions test successfully verifies both frontends against actual MySQL. Newman is the genuine Postman collection CLI, not a screenshot of the desktop application.
 
 ## Reproduction
 Run the commands in each day’s README. The shared runnable React, Angular, and JPA projects avoid maintaining redundant dependencies; the related day folders provide source extracts linked to those projects.
