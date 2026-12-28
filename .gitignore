@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+out-tsc/
+.angular/
+.env
+*.log
+.idea/
+.vscode/
+.DS_Store
