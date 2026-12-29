@@ -17,5 +17,5 @@ React actual REST backend list/create/update/delete exercised; search and error/
 ## Real MySQL frontend verification
 
 - [Browser screenshot of actual MySQL-backed student record](mysql-frontend.jpg)
-- [Successful GitHub Actions run](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52246265337)
+- [Successful GitHub Actions run](https://github.com/SriVenkatG/WTN_Phase2_2300031666/actions/runs/52246265337)
 - [Matching SQL and API transcript](../../Day-31-Angular-Routing-REST/screenshots/mysql-frontend.json)

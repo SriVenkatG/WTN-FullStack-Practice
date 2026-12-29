@@ -12,7 +12,7 @@ All three independent services passed local CRUD, 15 Newman assertions, and actu
 - [student-service-crud.jpg](student-service-crud.jpg)
 
 ## MySQL service verification
-- [MySQL verification workflow](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52244346994)
+- [MySQL verification workflow](https://github.com/SriVenkatG/WTN_Phase2_2300031666/actions/runs/52244346994)
 
 ## Actual output transcripts
 

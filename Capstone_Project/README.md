@@ -58,7 +58,8 @@ Each business service is a separate Spring Boot Maven module and owns a separate
 - [Database schema creation](database/init.sql)
 - [Postman collection](postman/Wayline.postman_collection.json)
 - [Execution evidence](screenshots/)
-- [GitHub Actions verification](../.github/workflows/capstone-verification.yml)
+- [GitHub Actions verification workflow](../.github/workflows/capstone-verification.yml)
+- [Successful end-to-end verification run](https://github.com/SriVenkatG/WTN_Phase2_2300031666/actions/runs/52298633602)
 
 ## Develop without rebuilding containers
 

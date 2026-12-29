@@ -11,5 +11,5 @@ HttpClient received live students and the dynamic student page received backend 
 ## Real MySQL frontend verification
 
 - [Browser screenshot of actual MySQL-backed student record](mysql-frontend.jpg)
-- [Successful GitHub Actions run](https://github.com/SriVenkatG/WTN-FullStack-Practice/actions/runs/52246265337)
+- [Successful GitHub Actions run](https://github.com/SriVenkatG/WTN_Phase2_2300031666/actions/runs/52246265337)
 - [Matching SQL and API transcript](mysql-frontend.json)
